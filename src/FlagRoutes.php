@@ -10,6 +10,8 @@ use Rasuvaeff\Yii3FeatureFlagsUi\Yii\List\Action as ListAction;
 use Rasuvaeff\Yii3FeatureFlagsUi\Yii\Update\Action as UpdateAction;
 use Yiisoft\Request\Body\RequestBodyParser;
 use Yiisoft\Router\Route;
+use Yiisoft\Router\Route\Get;
+use Yiisoft\Router\Route\Post;
 
 /**
  * Builds the flag admin routes.
@@ -21,8 +23,9 @@ use Yiisoft\Router\Route;
  *
  * **Group-based admin panel (most common):**
  * ```php
- * Group::create(prefix: '/admin')->routes(
- *     ...FlagRoutes::fromParams($params),
+ * new Group(
+ *     prefix: '/admin',
+ *     routes: FlagRoutes::fromParams($params),
  * );
  * ```
  *
@@ -72,37 +75,37 @@ final class FlagRoutes
 
         return [
             self::build(
-                Route::get($prefix),
+                new Get($prefix),
                 [...$all, ...self::normalizeList($middlewares['list'] ?? [])],
                 ListAction::class,
                 self::name($names, 'list', self::LIST),
             ),
             self::build(
-                Route::get($prefix . '/' . self::CREATE_PATH_SEGMENT),
+                new Get($prefix . '/' . self::CREATE_PATH_SEGMENT),
                 [...$all, ...self::normalizeList($middlewares['create'] ?? [])],
                 [EditAction::class, 'new'],
                 self::name($names, 'create', self::CREATE),
             ),
             self::build(
-                Route::get($prefix . '/{name}/edit'),
+                new Get($prefix . '/{name}/edit'),
                 [...$all, ...self::normalizeList($middlewares['edit'] ?? [])],
                 EditAction::class,
                 self::name($names, 'edit', self::EDIT),
             ),
             self::build(
-                Route::post($prefix . '/' . self::CREATE_PATH_SEGMENT),
+                new Post($prefix . '/' . self::CREATE_PATH_SEGMENT),
                 [...$all, ...$bp, ...self::normalizeList($middlewares['store'] ?? $middlewares['create'] ?? [])],
                 [UpdateAction::class, 'new'],
                 self::name($names, 'store', self::STORE),
             ),
             self::build(
-                Route::post($prefix . '/{name}'),
+                new Post($prefix . '/{name}'),
                 [...$all, ...$bp, ...self::normalizeList($middlewares['update'] ?? [])],
                 UpdateAction::class,
                 self::name($names, 'update', self::UPDATE),
             ),
             self::build(
-                Route::post($prefix . '/{name}/delete'),
+                new Post($prefix . '/{name}/delete'),
                 [...$all, ...$bp, ...self::normalizeList($middlewares['delete'] ?? [])],
                 DeleteAction::class,
                 self::name($names, 'delete', self::DELETE),
@@ -115,7 +118,7 @@ final class FlagRoutes
      *
      * Typical use inside a Group-based admin router:
      * ```php
-     * Group::create(prefix: '/admin')->routes(...FlagRoutes::fromParams($params));
+     * new Group(prefix: '/admin', routes: FlagRoutes::fromParams($params));
      * ```
      *
      * @param array<string, mixed> $params

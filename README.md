@@ -120,8 +120,9 @@ Inside a `Group` (the typical approach for a shared-prefix admin area):
 use Rasuvaeff\Yii3FeatureFlagsUi\FlagRoutes;
 use Yiisoft\Router\Group;
 
-Group::create(prefix: '/admin')->routes(
-    ...FlagRoutes::fromParams($params),
+new Group(
+    prefix: '/admin',
+    routes: FlagRoutes::fromParams($params),
 );
 ```
 
