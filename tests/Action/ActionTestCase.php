@@ -29,7 +29,7 @@ use Rasuvaeff\Yii3FeatureFlagsUi\Validation\FlagFormNormalizer;
 use Testo\Lifecycle\BeforeTest;
 use Yiisoft\Auth\IdentityRepositoryInterface;
 use Yiisoft\Router\CurrentRoute;
-use Yiisoft\Router\Route;
+use Yiisoft\Router\Route\Get;
 use Yiisoft\User\CurrentUser;
 use Yiisoft\Validator\Validator;
 
@@ -227,7 +227,7 @@ abstract class ActionTestCase
         $currentRoute = new CurrentRoute();
 
         if ($name !== null) {
-            $currentRoute->setRouteWithArguments(Route::get('/admin/flags/{name}/edit'), ['name' => $name]);
+            $currentRoute->setRouteWithArguments(new Get('/admin/flags/{name}/edit'), ['name' => $name]);
         }
 
         return $currentRoute;

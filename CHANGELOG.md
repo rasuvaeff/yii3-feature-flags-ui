@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Migrate off the `yiisoft/router` 4.1 deprecated static route factories:
+  `FlagRoutes` now builds routes with `new \Yiisoft\Router\Route\Get()` /
+  `Route\Post()` and the documented group recipe uses `new Group(...)`.
+  Requires `yiisoft/router` `^4.1` (the new route classes do not exist in
+  earlier versions).
+
 ## 2.0.1 — 2026-11-23
 
 - Require `yiisoft/validator` ^2.6.2 for the fix to [GHSA-c4w6-v59v-38v5](https://github.com/yiisoft/validator/security/advisories/GHSA-c4w6-v59v-38v5).

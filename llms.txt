@@ -40,7 +40,7 @@ Default `{prefix}` = `/admin/flags` (`FlagRoutes::PARAM_KEY.route_prefix`). Rout
 **Group-based admin panel** (most common):
 ```php
 use Rasuvaeff\Yii3FeatureFlagsUi\FlagRoutes;
-Group::create(prefix: '/admin')->routes(...FlagRoutes::fromParams($params));
+new Group(prefix: '/admin', routes: FlagRoutes::fromParams($params));
 ```
 `fromParams()` keeps route registration and URL generation in sync automatically.
 
