@@ -41,10 +41,11 @@ final readonly class FlagsGridFactory
     }
 
     /**
-     * @return list<DataColumn>
+     * @return list<DataColumn<FlagPresenter>>
      */
     private function columns(bool $isWritable): array
     {
+        /** @var list<DataColumn<FlagPresenter>> $columns */
         $columns = [
             new DataColumn(
                 header: 'Name',
